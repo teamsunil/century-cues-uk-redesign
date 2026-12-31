@@ -326,7 +326,26 @@ dialog video{width:100%;max-height:78vh;display:block}.dx{display:flex;justify-c
  .stops button{width:70px;margin-left:-35px;font-size:14.5px}.ball{width:44px;height:44px;margin:-22px}
  .form{grid-template-columns:1fr}.table{padding:14px 14px 18px}.grades button{width:38px;font-size:14px}.hot{font-size:13px;padding:0 11px;min-height:40px}.jr a{font-size:13px}.filters .sp{margin-left:0;width:100%}.filters .sp .in{flex:1;min-width:0}.st .lg{height:116px;padding:12px}.st .lg img{max-height:90px}.cue{display:none}.fg{gap:28px 18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
-</style></head><body>
+</style><script>
+  document.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    const key = event.key.toLowerCase();
+    const viewSource = key === 'u' && event.ctrlKey &&
+      !event.altKey && !event.shiftKey && !event.metaKey;
+    const devToolsKey = ['i', 'j', 'c'].includes(key) ||
+      (event.altKey && ['KeyI', 'KeyJ', 'KeyC'].includes(event.code));
+    const devToolsShortcut = (event.ctrlKey && event.shiftKey && !event.altKey && !event.metaKey) ||
+      (event.metaKey && event.altKey && !event.ctrlKey && !event.shiftKey);
+
+    if (key === 'f12' || viewSource || (devToolsKey && devToolsShortcut)) {
+      event.preventDefault();
+    }
+  });
+</script>
+</head><body>
 <a class="skip" href="#view" onclick="event.preventDefault();document.querySelector('#view h1').focus()">Skip to content</a>
 <div class="offer">Spend over £50 and get a free CC Chalk</div>
 <header><div class="wrap bar"><a class="brand" href="#/" aria-label="Century Cues home"><img data-i="logo" alt="">Century Cues</a>
